@@ -3,6 +3,9 @@ import { skills } from '../data/profile';
 
 // Where each skill shows up, so the list is backed by real work.
 const usedIn: Record<string, string> = {
+  'C#': 'Kratos Analytical', '.NET': 'Kratos Analytical', WPF: 'Kratos Analytical', MongoDB: 'Kratos Analytical',
+  xUnit: 'Kratos Analytical', 'Azure DevOps': 'my work and CV', 'C / C++': 'my coursework and CV', MySQL: 'my coursework and CV',
+  'JWT auth': 'Eventitude', Git: 'every project', Supabase: 'Keepr',
   Python: 'CareerPilot', TypeScript: 'Keepr · CareerPilot · CubeSnap', JavaScript: 'Eventitude · BookVerse',
   Java: 'E-commerce service · Volcano API · Simple Frustration', SQL: 'Supabase · SQLite · H2',
   FastAPI: 'CareerPilot', 'REST API design': 'CareerPilot · E-commerce · Volcano API · Eventitude',
@@ -10,7 +13,7 @@ const usedIn: Record<string, string> = {
   'JPA / Hibernate': 'E-commerce service', 'Node.js': 'Eventitude', Express: 'Eventitude',
   React: 'CareerPilot · CubeSnap', 'React Native': 'Keepr', Expo: 'Keepr', 'Vue 3': 'Eventitude',
   Vite: 'CareerPilot · CubeSnap · Eventitude', 'Tailwind CSS': 'CareerPilot', 'TanStack Query': 'CareerPilot',
-  Supabase: 'Keepr', PostgreSQL: 'Keepr', SQLite: 'CareerPilot · Eventitude · Volcano API', Tauri: 'CareerPilot',
+  PostgreSQL: 'Keepr', SQLite: 'CareerPilot · Eventitude · Volcano API', Tauri: 'CareerPilot',
   'GitHub Actions': 'Keepr · CareerPilot · CubeSnap', pytest: 'CareerPilot', Jest: 'Keepr', Vitest: 'CareerPilot · CubeSnap',
   Playwright: 'CareerPilot', 'Mocha / Chai': 'Eventitude', 'Google Gemini': 'Keepr · CareerPilot',
   Groq: 'CareerPilot', Ollama: 'CareerPilot', QVAC: 'Plate VR',
@@ -31,7 +34,7 @@ export const Skills = () => {
             {hovered ? (
               <><strong>{hovered}</strong> <span className="muted">— used in {usedIn[hovered]}</span></>
             ) : (
-              'Everything here appears in my public repositories. Hover or tap a skill to see where.'
+              'Everything here comes from my work, coursework or public repositories. Hover or tap a skill to see where.'
             )}
           </p>
         </header>

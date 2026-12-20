@@ -584,19 +584,19 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .exp-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 100px); align-items: start; }
 .exp-head { position: sticky; top: 120px; margin-bottom: 0; }
 .timeline { border-top: 1px solid var(--line-2); }
-.timeline li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 30px 0; border-bottom: 1px solid var(--line-2); transition: background .5s var(--ease); }
+.timeline > li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 30px 0; border-bottom: 1px solid var(--line-2); transition: background .5s var(--ease); }
 .tl-kind { padding-top: 8px; }
-.timeline li:hover .tl-kind { color: var(--lime); }
+.timeline > li:hover .tl-kind { color: var(--lime); }
 .tl-body { display: grid; gap: 8px; }
-.tl-body h3 { font: 700 clamp(26px, 2.6vw, 36px)/1.05 var(--sans); letter-spacing: -0.04em; }
-.tl-body h3 a span { font-size: .6em; color: var(--muted); transition: color .3s var(--ease); }
-.tl-body h3 a:hover span { color: var(--lime); }
+.tl-body h4 { font: 700 clamp(26px, 2.6vw, 36px)/1.05 var(--sans); letter-spacing: -0.04em; }
+.tl-body h4 a span { font-size: .6em; color: var(--muted); transition: color .3s var(--ease); }
+.tl-body h4 a:hover span { color: var(--lime); }
 .tl-where { font-weight: 600; font-size: 15px; }
 .tl-body p { color: var(--muted); max-width: 40em; }
 @media (max-width: 860px) {
   .exp-grid { grid-template-columns: minmax(0, 1fr); }
   .exp-head { position: static; }
-  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 
 /* ========== Contact ========== */
@@ -653,3 +653,19 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .sculpture { width: min(82%, 330px); margin: 0 auto -2%; }
   .hero-stage { padding-block: 24px 8px; }
 }
+
+/* ========== Experience groups ========== */
+.exp-groups { display: grid; gap: clamp(56px, 6vw, 88px); }
+.exp-group-title { color: var(--lime); margin-bottom: 18px; }
+.tl-body h4 { margin: 0; font: 700 clamp(22px, 2.2vw, 30px)/1.1 var(--sans); letter-spacing: -0.035em; }
+.timeline > li.featured .tl-body h4 { font-size: clamp(28px, 3vw, 40px); }
+.timeline > li.featured .tl-kind { color: var(--ink); }
+.tl-points { display: grid; gap: 8px; margin-top: 8px; }
+.tl-points li { position: relative; padding-left: 22px; color: #b9bbb5; font-size: 16px; }
+.tl-points li::before { content: '+'; position: absolute; left: 0; color: var(--lime); font-family: var(--mono); }
+.timeline-compact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.timeline-compact > li { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
+.timeline-compact .tl-kind { display: none; }
+.timeline-compact .tl-body h4 { font-size: 20px; }
+.timeline-compact .tl-body p { font-size: 15px; }
+@media (max-width: 640px) { .timeline-compact { grid-template-columns: minmax(0, 1fr); } }

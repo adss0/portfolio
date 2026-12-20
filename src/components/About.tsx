@@ -20,7 +20,7 @@ export const About = () => (
         <dl className="sign-facts">
           <div><dt className="label">Based in</dt><dd>{profile.location}</dd></div>
           <div><dt className="label">Focus</dt><dd>Backend & product engineering</dd></div>
-          <div><dt className="label">Building</dt><dd>Keepr</dd></div>
+          <div><dt className="label">Currently</dt><dd>Junior Software Engineer, Kratos Analytical</dd></div>
         </dl>
       </div>
 
@@ -31,13 +31,15 @@ export const About = () => (
         </h2>
         <div className="about-copy" data-reveal>
           <p className="about-lead">
-            I'm a software engineer based in the UK. I like problems that look simple from the outside and turn out to be
-            interesting underneath: legal deadlines that have to be exactly right, emails that must never send by accident,
-            a number plate read with no signal at all.
+            I'm a software engineer based in the UK, studying Software Engineering at Manchester Met and working as a
+            Junior Software Engineer at Kratos Analytical. I like problems that look simple from the outside and turn out to
+            be interesting underneath: an instrument stage that has to move exactly in step with its camera, legal deadlines
+            that must be right every time, emails that must never send by accident.
           </p>
           <p>
             Backend engineering is where I'm most at home: designing APIs, layering services so they stay easy to change,
-            and writing the tests that let me move quickly without breaking things. I also enjoy carrying an idea all the
+            and writing the tests that stop a fixed fault from coming back. At Kratos that means C# and .NET modules for
+            mass spectrometry software; in my own time it means Python, TypeScript and whatever the problem needs. I also enjoy carrying an idea all the
             way to something people can install, whether that's a mobile app, a desktop program or a web service.
           </p>
           <p>
