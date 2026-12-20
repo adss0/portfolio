@@ -684,3 +684,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   --p: 0; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
   background: var(--lime); transform: scaleX(var(--p)); transform-origin: left; opacity: .8;
 }
+
+/* ========== Tablet & phone refinements ========== */
+@media (max-width: 960px) {
+  .sculpture { width: min(70%, 400px); margin: 0 auto; }
+  .a1 { display: none; }
+}
+@media (max-width: 560px) {
+  .sculpture { width: min(78%, 320px); }
+  .kp-title { font-size: 14px; }
+  .kp-add { padding: 4px 6px; font-size: 8px; }
+}
