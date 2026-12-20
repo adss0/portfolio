@@ -28,7 +28,7 @@ export const Skills = () => {
         <header className="section-head skills-head" data-reveal>
           <span className="label">Toolkit</span>
           <h2 id="skills-title" className="section-title">
-            Tools I reach for, <em>and where I've used them.</em>
+            Tools I use, <em>and where.</em>
           </h2>
           <p className="section-lede" aria-live="polite">
             {hovered ? (

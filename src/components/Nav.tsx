@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const links = [
   { id: 'work', label: 'Work' },
@@ -9,11 +9,16 @@ const links = [
 
 export const Nav = () => {
   const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current?.style.setProperty('--p', String(max > 0 ? window.scrollY / max : 0));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -80,6 +85,7 @@ export const Nav = () => {
           <span aria-hidden="true" className="burger" />
         </button>
       </div>
+      <span className="nav-progress" ref={progressRef} aria-hidden="true" />
     </header>
   );
 };

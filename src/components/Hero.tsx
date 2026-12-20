@@ -21,17 +21,26 @@ export const Hero = () => {
 
         <div className="hero-stage">
           <h1 id="hero-title" className="hero-title">
-            <span className="line"><span style={{ ['--d' as string]: '80ms' }}>Building ideas</span></span>
-            <span className="line"><span style={{ ['--d' as string]: '200ms' }}>into <em>experiences.</em></span></span>
+            <span className="line"><span style={{ ['--d' as string]: '80ms' }}>{profile.headline.first}</span></span>
+            <span className="line">
+              <span style={{ ['--d' as string]: '200ms' }}>
+                {profile.headline.second && `${profile.headline.second} `}<em>{profile.headline.accent}</em>
+              </span>
+            </span>
           </h1>
           <Sculpture />
         </div>
 
         <div className="hero-foot">
           <p className="hero-intro enter" style={{ ['--d' as string]: '420ms' }}>
-            I'm {profile.firstName} — a software engineer who enjoys turning complex problems into simple, useful
-            products. I care about the details, from the first line of code to the final interaction.
+            I'm {profile.firstName}, a software engineer in Manchester. By day I write backend code for scientific
+            instruments; in my own time I build apps like a job-application assistant and a receipt keeper.
           </p>
+          <dl className="hero-now enter" style={{ ['--d' as string]: '470ms' }}>
+            {profile.now.map((item) => (
+              <div key={item.label}><dt className="label">{item.label}</dt><dd>{item.text}</dd></div>
+            ))}
+          </dl>
           <div className="hero-ctas enter" style={{ ['--d' as string]: '520ms' }}>
             <a className="btn btn-primary" href="#work">
               Explore my work <span aria-hidden="true">↓</span>

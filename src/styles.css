@@ -669,3 +669,18 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .timeline-compact .tl-body h4 { font-size: 20px; }
 .timeline-compact .tl-body p { font-size: 15px; }
 @media (max-width: 640px) { .timeline-compact { grid-template-columns: minmax(0, 1fr); } }
+
+/* ========== Hero "now" strip & scroll progress ========== */
+.hero-foot { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "intro now" "intro ctas"; row-gap: 22px; align-items: start; }
+.hero-intro { grid-area: intro; }
+.hero-now { grid-area: now; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hero-now > div { display: grid; gap: 4px; }
+.hero-now dd { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+.hero-ctas { grid-area: ctas; }
+@media (max-width: 760px) {
+  .hero-foot { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "now" "ctas"; }
+}
+.nav-progress {
+  --p: 0; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--lime); transform: scaleX(var(--p)); transform-origin: left; opacity: .8;
+}

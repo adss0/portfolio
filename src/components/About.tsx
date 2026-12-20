@@ -1,9 +1,9 @@
 import { profile } from '../data/profile';
 
 const principles = [
-  { k: 'Rules in code', v: 'Where correctness matters, logic lives in tested code. AI explains; it doesn\u2019t decide.' },
-  { k: 'Safe by default', v: 'Nothing irreversible happens without the user saying so.' },
-  { k: 'Tested, then shipped', v: 'Checks run on every push, so changes stay cheap.' },
+  { k: 'A test for every fix', v: 'When I fix a bug, I add a test that fails without the fix.' },
+  { k: 'Rules before AI', v: 'In Keepr the legal rules are plain, tested code. The model only writes the explanation.' },
+  { k: 'Ask before acting', v: 'CareerPilot never sends an email you haven\u2019t approved.' },
 ];
 
 export const About = () => (
@@ -19,7 +19,7 @@ export const About = () => (
         <span className="sign-name">{profile.firstName}</span>
         <dl className="sign-facts">
           <div><dt className="label">Based in</dt><dd>{profile.location}</dd></div>
-          <div><dt className="label">Focus</dt><dd>Backend & product engineering</dd></div>
+          <div><dt className="label">Studying</dt><dd>BSc Software Engineering, Manchester Met</dd></div>
           <div><dt className="label">Currently</dt><dd>Junior Software Engineer, Kratos Analytical</dd></div>
         </dl>
       </div>
@@ -31,20 +31,19 @@ export const About = () => (
         </h2>
         <div className="about-copy" data-reveal>
           <p className="about-lead">
-            I'm a software engineer based in the UK, studying Software Engineering at Manchester Met and working as a
-            Junior Software Engineer at Kratos Analytical. I like problems that look simple from the outside and turn out to
-            be interesting underneath: an instrument stage that has to move exactly in step with its camera, legal deadlines
-            that must be right every time, emails that must never send by accident.
+            I'm a software engineer in Manchester. I study Software Engineering at Manchester Met and work as a Junior
+            Software Engineer at Kratos Analytical, writing C# and .NET for the software that runs their mass spectrometry
+            instruments.
           </p>
           <p>
-            Backend engineering is where I'm most at home: designing APIs, layering services so they stay easy to change,
-            and writing the tests that stop a fixed fault from coming back. At Kratos that means C# and .NET modules for
-            mass spectrometry software; in my own time it means Python, TypeScript and whatever the problem needs. I also enjoy carrying an idea all the
-            way to something people can install, whether that's a mobile app, a desktop program or a web service.
+            Most of what I do is backend work: APIs, databases and the logic underneath an interface. At Kratos that
+            includes real-time monitoring, diagnostics backed by MongoDB, and keeping a camera in sync with a moving
+            instrument stage. When I fix a fault there, I add an xUnit test so it stays fixed.
           </p>
           <p>
-            Lately I've been exploring on-device AI, wearables and practical uses of language models, always asking
-            whether the new thing makes a product genuinely more useful, not just newer.
+            Outside work I build my own products. CareerPilot is a FastAPI and React app that installs on Windows, and
+            Keepr is a React Native app for receipts and consumer rights. Plate VR, from GreatUniHack, combined smart glasses with
+            on-device AI.
           </p>
         </div>
         <ul className="principles" data-reveal>

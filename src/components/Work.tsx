@@ -10,11 +10,10 @@ export const Work = ({ onOpen }: { onOpen: (id: ProjectId) => void }) => (
       <header className="section-head" data-reveal>
         <span className="label">Selected work</span>
         <h2 id="work-title" className="section-title">
-          Three products, <em>built end to end.</em>
+          Things I've <em>built.</em>
         </h2>
         <p className="section-lede">
-          A consumer app, a desktop tool and a hackathon experiment. Each one takes an everyday problem and turns it into
-          something people can actually use.
+          Two apps I build in my own time and one hackathon concept. Open any of them for the full case study.
         </p>
       </header>
 

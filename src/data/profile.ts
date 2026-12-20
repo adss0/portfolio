@@ -12,6 +12,12 @@ export const profile = {
   githubHandle: 'adss0',
   // While this is empty, the site shows the LinkedIn link as "coming soon".
   linkedin: 'https://www.linkedin.com/in/adeel-chaudhry-/',
+  // Hero headline: two lines; the `accent` part of line two is set in italic serif.
+  headline: { first: 'Building ideas', second: 'into', accent: 'experiences.' },
+  now: [
+    { label: 'Working', text: 'Junior Software Engineer, Kratos Analytical' },
+    { label: 'Studying', text: 'BSc Software Engineering, Manchester Met' },
+  ],
 };
 
 export type SkillGroup = { title: string; note: string; items: string[] };
@@ -19,32 +25,32 @@ export type SkillGroup = { title: string; note: string; items: string[] };
 export const skills: SkillGroup[] = [
   {
     title: 'Languages',
-    note: 'Day to day and in projects',
+    note: 'C# at work; Python and TypeScript in my projects',
     items: ['C#', 'Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C / C++'],
   },
   {
     title: 'Backend & APIs',
-    note: 'Where I spend most of my time',
+    note: '.NET at work; FastAPI and Spring Boot in projects',
     items: ['.NET', 'FastAPI', 'REST API design', 'Spring Boot', 'JPA / Hibernate', 'Node.js', 'Express', 'SQLModel', 'JWT auth'],
   },
   {
     title: 'Frontend, desktop & mobile',
-    note: 'Interfaces people actually use',
+    note: 'WPF at work; React for web and mobile',
     items: ['WPF', 'React', 'React Native', 'Expo', 'Vue 3', 'Tailwind CSS', 'TanStack Query', 'Tauri'],
   },
   {
     title: 'Data',
-    note: 'Storage that fits the job',
+    note: 'MongoDB at work; Postgres and SQLite in projects',
     items: ['MongoDB', 'PostgreSQL', 'Supabase', 'SQLite', 'MySQL', 'Alembic'],
   },
   {
     title: 'Testing & delivery',
-    note: 'Checks that run on every push',
+    note: 'xUnit at work; GitHub Actions CI on my main projects',
     items: ['xUnit', 'pytest', 'Jest', 'Vitest', 'Playwright', 'Mocha / Chai', 'Git', 'GitHub Actions', 'Azure DevOps', 'Vite'],
   },
   {
     title: 'AI tooling',
-    note: 'Practical, swappable integrations',
+    note: 'Used in Keepr, CareerPilot and Plate VR',
     items: ['Google Gemini', 'Groq', 'Ollama', 'QVAC'],
   },
 ];
@@ -73,7 +79,7 @@ export const timeline: EntryGroup[] = [
         detail: 'Placement year, then part-time.',
         featured: true,
         points: [
-          'Built C# / .NET WPF modules for Universal Platform, the mass spectrometry software for 8 instruments.',
+          'Built C# / .NET WPF modules for the company\u2019s mass spectrometry software, which runs 8 instruments.',
           'Delivered real-time monitoring, parameter configuration and system diagnostics, backed by MongoDB.',
           'Implemented camera–stage synchronisation for precise instrument movement and automated target acquisition.',
           'Resolved 500+ software and instrument-configuration issues through debugging and root-cause analysis.',
@@ -124,7 +130,7 @@ export const timeline: EntryGroup[] = [
       {
         title: 'Plate VR',
         where: 'GreatUniHack · The University of Manchester',
-        detail: 'Concept for a hands-free ticketing assistant: Meta smart glasses read a number plate and QVAC processes it on the device, with no connection needed.',
+        detail: 'Team concept for a hands-free ticketing assistant: Meta smart glasses read a number plate and QVAC processes it on the device, with no connection needed.',
       },
       {
         title: 'CareerPilot',

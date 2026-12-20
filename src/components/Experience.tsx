@@ -6,11 +6,11 @@ export const Experience = () => (
       <header className="section-head exp-head" data-reveal>
         <span className="label">Experience & education</span>
         <h2 id="exp-title" className="section-title">
-          Learning by <em>shipping.</em>
+          Work & <em>study.</em>
         </h2>
         <p className="section-lede">
-          Industry work on scientific instrument software, a Software Engineering degree at Manchester Met, and the
-          projects and roles around them.
+          A placement at Kratos Analytical, a Software Engineering degree at Manchester Met, and the roles and projects
+          alongside them.
         </p>
       </header>
 
