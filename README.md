@@ -17,7 +17,7 @@ The project previews on the site are coded illustrations with sample data, not s
 - React 19 and TypeScript
 - Vite
 - Plain CSS, with no UI or animation libraries
-- Canvas 2D for the wireframe shape in the hero
+- WebGL (no libraries) for the flower in the hero, which is drawn with its own source code: `src/lib/codeFlower.ts`
 
 Animations are reduced for visitors who have `prefers-reduced-motion` turned on.
 

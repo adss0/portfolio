@@ -172,7 +172,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   font: 800 clamp(54px, 9.6vw, 156px)/0.9 var(--sans);
   letter-spacing: -0.055em;
 }
-.hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero-title .line { display: block; overflow: hidden; padding-bottom: 0.24em; margin-bottom: -0.24em; }
 .hero-title .line > span { display: inline-block; }
 .hero-title em { font-size: 1.08em; letter-spacing: -0.02em; line-height: 0.8; }
 
@@ -694,4 +694,23 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .sculpture { width: min(78%, 320px); }
   .kp-title { font-size: 14px; }
   .kp-add { padding: 4px 6px; font-size: 8px; }
+}
+
+/* ========== Code flower ========== */
+/* The canvas runs past its column to the screen edges so the code can fly across the hero; the slot says where the flower stands. */
+.flower-canvas { position: absolute; top: -180px; left: calc(50% - 50vw); z-index: -1; width: 100vw; max-width: none; height: calc(100% + 380px); touch-action: pan-y; pointer-events: auto; }
+.hero-grid, .hero-glow { pointer-events: none; }
+.flower-canvas.grab { cursor: grab; }
+.flower-canvas.held { cursor: grabbing; }
+.hero-inner { pointer-events: none; }
+.hero-title .line > span, .hero-intro, .hero-now, .hero-ctas > *, .hero-meta > *, .flower-note > a { pointer-events: auto; }
+.flower-slot { position: absolute; right: -4%; top: 50%; width: min(46vw, 640px); aspect-ratio: 1; transform: translateY(-50%); }
+.flower-note { position: absolute; z-index: 2; right: 0; bottom: 18px; display: grid; gap: 4px; justify-items: end; font-size: 12px; }
+.flower-note a { color: var(--ink); padding-block: 4px; border-bottom: 1px solid var(--line-2); transition: border-color .3s; }
+.flower-note a:hover { border-color: var(--lime); }
+.flower-hint { transition: opacity .6s; }
+.flower-hint.done { opacity: 0; }
+@media (max-width: 960px) {
+  .flower-slot { position: relative; right: auto; top: auto; transform: none; width: min(100%, 460px); aspect-ratio: 1 / 1.04; margin: 0 auto; }
+  .flower-note { position: static; justify-items: center; margin-block: 4px 22px; }
 }

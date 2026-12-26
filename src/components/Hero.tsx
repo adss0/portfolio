@@ -1,4 +1,4 @@
-import { Sculpture } from './Sculpture';
+import { CodeFlower } from './CodeFlower';
 import { profile } from '../data/profile';
 import { useLondonTime } from '../hooks/useLondonTime';
 
@@ -28,7 +28,7 @@ export const Hero = () => {
               </span>
             </span>
           </h1>
-          <Sculpture />
+          <CodeFlower />
         </div>
 
         <div className="hero-foot">
