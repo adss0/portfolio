@@ -376,7 +376,7 @@ export const createEngine = async (canvas: HTMLCanvasElement, { slot, words, nar
     const unit = Math.min(slotWidth / mix(9.6, 11.6, open), slotHeight / mix(5.8, 9.8, open));
     const halfView = Math.tan((camera.fov * PI) / 360);
     const distance = height / unit / (2 * halfView);
-    const shake = jolt * 0.012 + (speed / FLAT_OUT) * 0.008;
+    const shake = jolt * 0.012 + (speed / FLAT_OUT) ** 2 * 0.016;
     look.set(0.1, mix(1.3, 2.1, open), 0);
     camera.position.set(0, Math.sin(turn.pitch) * distance, Math.cos(turn.pitch) * distance).add(look);
     camera.lookAt(look);
@@ -472,10 +472,10 @@ export const createEngine = async (canvas: HTMLCanvasElement, { slot, words, nar
     const running = build >= 0.999 && !still;
     const revving = running && (throttle || blip > 0);
     if (revving) blip -= dt;
-    rev = clamp(rev + (revving ? dt / 2.4 : -dt / 1.1));
+    rev = clamp(rev + (revving ? dt / 1.7 : -dt / 1.1));
     speed += ((running ? IDLE + (FLAT_OUT - IDLE) * rev : 0) - speed) * ease(running ? 5 : 4, dt);
     loudness += ((revving || rev > 0.05 ? 1 : 0) - loudness) * ease(revving ? 12 : 2.5, dt);
-    sound.set(clamp((speed - IDLE) / (FLAT_OUT - IDLE)), visible ? loudness : 0);
+    sound.set(clamp((speed - IDLE) / (FLAT_OUT - IDLE)), visible ? loudness : 0, running && !revving && rev > 0.05);
     angle = (angle + speed * dt) % CYCLE;
     jolt *= Math.exp(-dt * 9);
 
