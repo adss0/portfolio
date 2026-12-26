@@ -85,7 +85,6 @@ export type EngineOptions = {
   /** Draw one still frame, with no motion. */
   still: boolean;
   signal: AbortSignal;
-  onTurn?: () => void;
   /** The part under the cursor (or a tap) while the engine is apart, and where on the page to label it. */
   onPoint?: (part: { name: string; x: number; y: number } | null) => void;
 };
@@ -98,7 +97,7 @@ export type Engine = {
 };
 
 /** Builds the engine on the canvas. Resolves to null when WebGL isn't available or it was cancelled. */
-export const createEngine = async (canvas: HTMLCanvasElement, { slot, words, narrow, still, signal, onTurn, onPoint }: EngineOptions): Promise<Engine | null> => {
+export const createEngine = async (canvas: HTMLCanvasElement, { slot, words, narrow, still, signal, onPoint }: EngineOptions): Promise<Engine | null> => {
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -539,7 +538,6 @@ export const createEngine = async (canvas: HTMLCanvasElement, { slot, words, nar
       turn.yawSpeed = mix(turn.yawSpeed, clamp(yaw / dt, -6, 6), 0.35);
       turn.pitchSpeed = mix(turn.pitchSpeed, clamp(pitch / dt, -4, 4), 0.35);
       Object.assign(turn, { x: event.clientX, y: event.clientY, moved: now });
-      onTurn?.();
       redraw();
     } else if (event.pointerType !== 'touch') {
       const box = canvas.getBoundingClientRect();

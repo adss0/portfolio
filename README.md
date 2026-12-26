@@ -17,7 +17,7 @@ The project previews on the site are coded illustrations with sample data, not s
 - React 19 and TypeScript
 - Vite
 - Plain CSS, with no UI or animation libraries
-- three.js for the V12 in the hero. It's drawn with its own source code, and runs on real engine maths. The 65° layout and high-revving note are inspired by the Aston Martin Valkyrie's V12; the sound is generated with Web Audio, not recorded: `src/lib/engine/`
+- three.js for the V12 in the hero. It's drawn with its own source code, and runs on real engine maths. The sound is generated with Web Audio from the moments its cylinders fire, with no recordings or samples: `src/lib/engine/`
 
 Animations are reduced for visitors who have `prefers-reduced-motion` turned on.
 

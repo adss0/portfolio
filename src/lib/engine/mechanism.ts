@@ -1,6 +1,6 @@
 const { PI, abs, asin, atan2, cos, exp, min, sin, sqrt } = Math;
 
-// A V12 with its banks 65 degrees apart, like the Valkyrie's.
+// A V12 with its banks 65 degrees apart.
 export const VEE = ((65 / 2) * PI) / 180;
 export const THROW = 0.42;
 export const ROD = 1.35;

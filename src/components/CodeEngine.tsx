@@ -16,8 +16,6 @@ export const CodeEngine = () => {
   const reducedMotion = useReducedMotion();
   const [state, setState] = useState<'loading' | 'ready' | 'unsupported'>('loading');
   const [apart, setApart] = useState(false);
-  const [turned, setTurned] = useState(false);
-  const [touch] = useState(() => window.matchMedia('(hover: none)').matches);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -35,7 +33,6 @@ export const CodeEngine = () => {
         narrow: () => window.innerWidth <= 960,
         still: reducedMotion,
         signal: cancel.signal,
-        onTurn: () => setTurned(true),
         onPoint: (part) => {
           const label = labelRef.current;
           if (!label) return;
@@ -104,14 +101,9 @@ export const CodeEngine = () => {
       <div className="engine-slot" ref={slotRef} aria-hidden="true" />
       <span className="engine-label" ref={labelRef} aria-hidden="true" />
       <div className={state === 'ready' ? 'engine-note label ready' : 'engine-note label'}>
-        <div className="engine-buttons">
-          {!reducedMotion && <button type="button" className="engine-rev" title="Hold to rev. Plays a sound." {...throttle}>Hold to rev</button>}
-          <button type="button" onClick={toggleApart}>{apart ? 'Put it together' : 'Take it apart'}</button>
-        </div>
-        <a href={SOURCE} target="_blank" rel="noreferrer">Drawn with its own source code <span aria-hidden="true">↗</span></a>
-        <span className={turned && !apart ? 'engine-hint done' : 'engine-hint'} aria-hidden="true">
-          {apart ? `${touch ? 'Tap' : 'Hover over'} a part for its name` : `${touch ? 'Swipe' : 'Drag'} to turn it`}
-        </span>
+        {!reducedMotion && <button type="button" className="engine-rev" title="Hold to rev. Plays a sound." {...throttle}>Hold to rev</button>}
+        <button type="button" onClick={toggleApart} title={apart ? 'Put the engine back together' : 'Take the engine apart, then point at a part for its name'}>{apart ? 'Rebuild' : 'Take apart'}</button>
+        <a href={SOURCE} target="_blank" rel="noreferrer" title="The engine is drawn with its own source code" aria-label="Source code the engine is drawn with">Code <span aria-hidden="true">↗</span></a>
       </div>
     </>
   );
