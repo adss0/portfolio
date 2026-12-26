@@ -120,7 +120,7 @@ export const timeline: EntryGroup[] = [
         title: 'International Foundation Year',
         where: 'INTO Manchester',
         dates: 'Sep 2022 – Jun 2023',
-        detail: 'Chemistry A*, Physics A, Mathematics B.',
+        detail: 'Chemistry A*, Physics A, Research and Communication Skills A, Mathematics B.',
       },
     ],
   },
