@@ -17,7 +17,7 @@ The project previews on the site are coded illustrations with sample data, not s
 - React 19 and TypeScript
 - Vite
 - Plain CSS, with no UI or animation libraries
-- WebGL (no libraries) for the flower in the hero, which is drawn with its own source code: `src/lib/codeFlower.ts`
+- three.js for the V12 in the hero. It's drawn with its own source code, and runs on real engine maths. The 65° layout and high-revving note are inspired by the Aston Martin Valkyrie's V12; the sound is generated with Web Audio, not recorded: `src/lib/engine/`
 
 Animations are reduced for visitors who have `prefers-reduced-motion` turned on.
 
@@ -47,6 +47,7 @@ Then open http://localhost:5173/portfolio/.
 | `src/data/profile.ts` | Headline, links, skills, experience and education |
 | `src/data/projects.ts` | Case study text |
 | `src/components/` | Page sections and project previews |
+| `src/lib/engine/` | The V12: part shapes, mechanics, code-covered surfaces and sound |
 | `src/hooks/` | Scroll reveal, tilt, case study routing and reduced motion |
 | `src/styles.css` | All styling |
 

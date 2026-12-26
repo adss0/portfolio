@@ -1,4 +1,4 @@
-import { CodeFlower } from './CodeFlower';
+import { CodeEngine } from './CodeEngine';
 import { profile } from '../data/profile';
 import { useLondonTime } from '../hooks/useLondonTime';
 
@@ -28,7 +28,7 @@ export const Hero = () => {
               </span>
             </span>
           </h1>
-          <CodeFlower />
+          <CodeEngine />
         </div>
 
         <div className="hero-foot">
