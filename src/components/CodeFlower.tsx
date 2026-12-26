@@ -5,17 +5,8 @@ import { profile } from '../data/profile';
 import { Sculpture } from './Sculpture';
 
 const SOURCE = `${profile.github}/portfolio/blob/main/src/lib/codeFlower.ts`;
-const SEEN_KEY = 'flower-seen';
 const DESKTOP_WORDS = 52000;
 const PHONE_WORDS = 20000;
-
-// Storage can be blocked; the intro then simply plays again.
-const hasSeenIntro = () => {
-  try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch { return false; }
-};
-const rememberIntro = () => {
-  try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* nothing to remember it with */ }
-};
 
 export const CodeFlower = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,8 +23,6 @@ export const CodeFlower = () => {
       count: window.innerWidth < 760 ? PHONE_WORDS : DESKTOP_WORDS,
       narrow: () => window.innerWidth <= 960,
       still: reducedMotion,
-      startOpen: hasSeenIntro(),
-      onBloomed: rememberIntro,
       onTurn: () => setTurned(true),
     });
     if (!destroy) setSupported(false);

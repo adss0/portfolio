@@ -393,15 +393,12 @@ export type CodeFlowerOptions = {
   narrow: () => boolean;
   /** Draw one still frame, with no motion. */
   still: boolean;
-  /** Skip the opening and start in full bloom. */
-  startOpen: boolean;
-  onBloomed?: () => void;
   onTurn?: () => void;
 };
 
 /** Grows the flower on the canvas. Returns a clean-up function, or null when WebGL isn't available. */
 export const createCodeFlower = (canvas: HTMLCanvasElement, options: CodeFlowerOptions): (() => void) | null => {
-  const { slot, count, narrow, still, startOpen, onBloomed, onTurn } = options;
+  const { slot, count, narrow, still, onTurn } = options;
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
 
@@ -433,8 +430,7 @@ export const createCodeFlower = (canvas: HTMLCanvasElement, options: CodeFlowerO
   let kit = setup();
   if (!kit) return null;
 
-  let clock = still || startOpen ? INTRO_SECONDS + 1 : 0;
-  let bloomed = clock > INTRO_SECONDS;
+  let clock = still ? INTRO_SECONDS : 0;
   let time = 0;
   let last = performance.now();
   let frame = 0;
@@ -466,8 +462,8 @@ export const createCodeFlower = (canvas: HTMLCanvasElement, options: CodeFlowerO
       x, y, unit, width, height, small,
       centre: [(x / width) * 2 - 1, 1 - (y / height) * 2],
       scale: [(unit * 2) / width, (unit * 2) / height],
-      // The opening code is 64 characters wide and fills most of the slot, or less where the headline sits above it.
-      cell: ((spot.width * (small ? 0.6 : 0.82)) / 64 / 0.62) * (2 / height),
+      // The opening code is 64 characters wide and fills just over half the slot, clear of the nav and headline.
+      cell: ((spot.width * (small ? 0.6 : 0.56)) / 64 / 0.62) * (2 / height),
     };
     const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / (width * height)));
     canvas.width = Math.round(width * ratio);
@@ -552,10 +548,6 @@ export const createCodeFlower = (canvas: HTMLCanvasElement, options: CodeFlowerO
     last = now;
     time += dt;
     clock = Math.min(clock + dt, 60);
-    if (!bloomed && clock > INTRO_SECONDS) {
-      bloomed = true;
-      onBloomed?.();
-    }
     const aspect = place.width / place.height;
     const bloom = inOut((clock - 3.9) / 3.7);
     // The camera starts close to the bud and eases back as it opens.

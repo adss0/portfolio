@@ -703,7 +703,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .flower-canvas.grab { cursor: grab; }
 .flower-canvas.held { cursor: grabbing; }
 .hero-inner { pointer-events: none; }
-.hero-title .line > span, .hero-intro, .hero-now, .hero-ctas > *, .hero-meta > *, .flower-note > a { pointer-events: auto; }
+.hero-intro, .hero-now, .hero-ctas > *, .hero-meta > *, .flower-note > a { pointer-events: auto; }
+/* The headline overlaps the flower, so a drag that starts on it turns the flower instead of selecting text. */
+.hero-title, .flower-canvas, .flower-note { -webkit-user-select: none; user-select: none; }
 .flower-slot { position: absolute; right: -4%; top: 50%; width: min(46vw, 640px); aspect-ratio: 1; transform: translateY(-50%); }
 .flower-note { position: absolute; z-index: 2; right: 0; bottom: 18px; display: grid; gap: 4px; justify-items: end; font-size: 12px; }
 .flower-note a { color: var(--ink); padding-block: 4px; border-bottom: 1px solid var(--line-2); transition: border-color .3s; }
