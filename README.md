@@ -1,56 +1,22 @@
-# Portfolio
+# Adeel Chaudhry
 
-My personal site: who I am, what I've worked on, and case studies of three projects.
+This is my portfolio: who I am, what I've worked on and the projects I've built.
 
-**Live: https://adss0.github.io/portfolio/**
+**[Visit the site](https://adss0.github.io/portfolio/)**
 
-## Case studies
+I'm a Junior Software Engineer at Kratos Analytical and I'm studying BSc Software Engineering at Manchester Metropolitan University.
+
+## Projects on the site
 
 - **[Keepr](https://github.com/adss0/Keepr)**: a receipt keeper
-- **[CareerPilot](https://github.com/adss0/CareerPilot)**: a job-application assistant
+- **[CareerPilot](https://github.com/adss0/CareerPilot)**: an AI job-application assistant
 - **Plate VR**: our team's GreatUniHack concept for reading number plates through smart glasses
 
-The project previews on the site are coded illustrations with sample data, not screenshots.
+## The V12
 
-## Built with
+The engine on the home page is drawn with its own source code. You can rev it, take it apart and put it back together. Its sound is generated in the browser, with no recordings.
 
-- React 19 and TypeScript
-- Vite
-- Plain CSS, with no UI or animation libraries
-- three.js for the V12 in the hero. It's drawn with its own source code, and runs on real engine maths. The sound is generated with Web Audio from the moments its cylinders fire, with no recordings or samples: `src/lib/engine/`
+## Contact
 
-Animations are reduced for visitors who have `prefers-reduced-motion` turned on.
-
-## Run it locally
-
-You need Node.js 22 or later.
-
-```bash
-git clone https://github.com/adss0/portfolio.git
-cd portfolio
-npm install
-npm run dev
-```
-
-Then open http://localhost:5173/portfolio/.
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Starts the development server |
-| `npm run build` | Type-checks and builds the site into `dist/` |
-| `npm run preview` | Serves the built site locally |
-
-## Where things are
-
-| Path | Contents |
-| --- | --- |
-| `src/data/profile.ts` | Headline, links, skills, experience and education |
-| `src/data/projects.ts` | Case study text |
-| `src/components/` | Page sections and project previews |
-| `src/lib/engine/` | The V12: part shapes, mechanics, code-covered surfaces and sound |
-| `src/hooks/` | Scroll reveal, tilt, case study routing and reduced motion |
-| `src/styles.css` | All styling |
-
-## Deployment
-
-Every push to `main` builds the site and publishes it to GitHub Pages through [GitHub Actions](.github/workflows/deploy.yml).
+- [LinkedIn](https://www.linkedin.com/in/adeel-chaudhry-/)
+- [adeelchaudhry447@gmail.com](mailto:adeelchaudhry447@gmail.com)
