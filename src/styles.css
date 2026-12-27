@@ -610,7 +610,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .mail-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 .mail-link:hover::after { transform: scaleX(1); }
 .mail-link span { font-size: .6em; color: var(--lime); }
-.contact-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-left: 1px solid var(--line); }
+.contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-left: 1px solid var(--line); }
 .contact-links li > * {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 22px 24px;
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); height: 100%;
@@ -621,7 +621,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .contact-links a:hover { background: var(--bg-2); }
 .contact-links a > span:last-child { transition: transform .4s var(--ease), color .4s var(--ease); }
 .contact-links a:hover > span:last-child { color: var(--lime); transform: translate(3px, -3px); }
-.placeholder-link strong { color: var(--faint); }
 @media (max-width: 760px) { .contact-links { grid-template-columns: minmax(0, 1fr); } }
 
 /* ========== Footer ========== */

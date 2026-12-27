@@ -7,10 +7,8 @@ export const profile = {
   role: 'Software Engineer',
   location: 'United Kingdom',
   timeZone: 'Europe/London',
-  email: 'adeelchaudhry447@gmail.com',
   github: 'https://github.com/adss0',
   githubHandle: 'adss0',
-  // While this is empty, the site shows the LinkedIn link as "coming soon".
   linkedin: 'https://www.linkedin.com/in/adeel-chaudhry-/',
   // Hero headline: two lines; the `accent` part of line two is set in italic serif.
   headline: { first: 'Building ideas', second: 'into', accent: 'experiences.' },

@@ -1,19 +1,6 @@
-import { useState } from 'react';
 import { profile } from '../data/profile';
 
 export const Contact = () => {
-  const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied('done');
-    } catch {
-      setCopied('failed');
-    }
-    window.setTimeout(() => setCopied('idle'), 2200);
-  };
-
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
@@ -27,13 +14,10 @@ export const Contact = () => {
         </p>
 
         <div className="contact-mail" data-reveal>
-          <a className="mail-link" href={`mailto:${profile.email}`}>
-            {profile.email}
+          <a className="mail-link" href={profile.linkedin} target="_blank" rel="noreferrer">
+            Message me on LinkedIn
             <span aria-hidden="true">↗</span>
           </a>
-          <button type="button" className="btn btn-ghost" onClick={copy}>
-            {copied === 'done' ? 'Copied ✓' : copied === 'failed' ? 'Copy failed: select the address' : 'Copy email'}
-          </button>
         </div>
 
         <ul className="contact-links" data-reveal>
@@ -45,23 +29,9 @@ export const Contact = () => {
             </a>
           </li>
           <li>
-            {profile.linkedin ? (
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                <span className="label">LinkedIn</span>
-                <strong>Adeel Chaudhry</strong>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <div className="placeholder-link">
-                <span className="label">LinkedIn</span>
-                <strong>Profile link coming soon</strong>
-              </div>
-            )}
-          </li>
-          <li>
-            <a href={`mailto:${profile.email}`}>
-              <span className="label">Email</span>
-              <strong>Write to me</strong>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              <span className="label">LinkedIn</span>
+              <strong>Adeel Chaudhry</strong>
               <span aria-hidden="true">↗</span>
             </a>
           </li>
